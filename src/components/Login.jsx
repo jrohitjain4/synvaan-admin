@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-const LOGIN_API = 'http://localhost:5001/api/admin/login';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+const LOGIN_API = `${API_BASE}/admin/login`;
 
 export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState('admin@synvaan.com');

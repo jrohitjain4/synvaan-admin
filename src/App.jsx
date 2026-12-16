@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import Login from './components/Login';
 
-const SERVICES_API = 'http://localhost:5001/api/services';
-const ENQUIRIES_API = 'http://localhost:5001/api/enquiries';
-const ME_API = 'http://localhost:5001/api/admin/me';
-const LOGOUT_API = 'http://localhost:5001/api/admin/logout';
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5001/api';
+const WEBSITE_URL = import.meta.env.VITE_WEBSITE_URL || 'http://localhost:3005';
+const SERVICES_API = `${API_BASE}/services`;
+const ENQUIRIES_API = `${API_BASE}/enquiries`;
+const ME_API = `${API_BASE}/admin/me`;
+const LOGOUT_API = `${API_BASE}/admin/logout`;
 
 const EMPTY_FORM = {
   title: '',
@@ -250,7 +252,7 @@ export default function App() {
         <div className="admin-header-actions">
           <a
             className="btn-outline-link"
-            href="http://localhost:3005/#services"
+            href={`${WEBSITE_URL}/#services`}
             target="_blank"
             rel="noreferrer"
           >
